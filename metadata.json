@@ -1,0 +1,6 @@
+{
+  "name": "مملكة المجوهرات — Royaume des Joyaux",
+  "description": "لعبة مملكة المجوهرات بالدارجة التونسية والفرنسية: سبين بثلاث خانات، قرى تتطور، هدايا يومية، عجلة حظ، بطاقات فضية وذهبية، تحديات أصدقاء ولوحة صاحب اللعبة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

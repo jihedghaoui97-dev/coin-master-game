@@ -1,0 +1,328 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body {
+    font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #16082c;
+    color: #fdf6e7;
+    overflow-x: hidden;
+    touch-action: manipulation;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-royal-display {
+  font-family: 'Cinzel', 'Cairo', serif;
+}
+
+.font-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gleaming 3D Glossy Gold Button Surface */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fff6b8 0%, #ffd24d 24%, #f5a61a 62%, #cc7406 94%, #9e5003 100%);
+  color: #2b1002;
+  border: 2px solid #fff3b0;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 6px 0 #703902,
+    0 12px 26px rgba(245, 166, 26, 0.48),
+    inset 0 3px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(145, 68, 2, 0.35);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 2px 6px auto 6px;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #703902,
+    0 4px 12px rgba(245, 166, 26, 0.38),
+    inset 0 2px 1px rgba(255, 255, 255, 0.7);
+}
+
+.btn-gold:disabled {
+  background: linear-gradient(180deg, #756589 0%, #4f4062 100%);
+  border-color: #8f7fa5;
+  color: #d6cae7;
+  text-shadow: none;
+  box-shadow: 0 4px 0 #2b1e39;
+  cursor: not-allowed;
+}
+
+/* Royal Purple 3D Tactile Jewel Button */
+.btn-purple {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b87aff 0%, #7d36e0 38%, #4f18a6 82%, #370e78 100%);
+  color: #ffffff;
+  border: 1.5px solid #e9c9ff;
+  text-shadow: 0 1px 2px rgba(20, 4, 48, 0.7);
+  box-shadow:
+    0 5px 0 #250850,
+    0 10px 22px rgba(105, 38, 200, 0.44),
+    inset 0 2px 2px rgba(245, 225, 255, 0.65),
+    inset 0 -3px 5px rgba(32, 6, 70, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease;
+}
+
+.btn-purple::before {
+  content: '';
+  position: absolute;
+  inset: 2px 6px auto 6px;
+  height: 35%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.btn-purple:hover:not(:disabled) {
+  filter: brightness(1.09);
+}
+
+.btn-purple:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #250850,
+    0 4px 10px rgba(95, 36, 181, 0.35),
+    inset 0 1px 1px rgba(235, 210, 255, 0.45);
+}
+
+/* Gleaming Gold 3D Beveled Frame */
+.gold-frame {
+  border: 2.5px solid #f5be2c;
+  box-shadow:
+    0 0 0 2.5px rgba(72, 20, 122, 0.95),
+    0 18px 42px rgba(8, 2, 24, 0.78),
+    inset 0 2px 0 rgba(255, 246, 194, 0.72),
+    inset 0 -4px 12px rgba(14, 3, 35, 0.55);
+}
+
+.gold-text-shimmer {
+  background: linear-gradient(90deg, #f5c14d 0%, #fff4bf 25%, #f5b935 50%, #ffe88c 75%, #f5c14d 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 4s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Card foil sweep for Gold Cards */
+.foil-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.foil-sweep::after {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 36%,
+    rgba(255, 243, 176, 0.42) 48%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 215, 90, 0.35) 54%,
+    transparent 65%
+  );
+  transform: translateX(-100%);
+  animation: foilPass 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes foilPass {
+  0% { transform: translateX(-100%) rotate(8deg); }
+  55%, 100% { transform: translateX(100%) rotate(8deg); }
+}
+
+/* Reel Suspense Pulse */
+@keyframes suspenseGlow {
+  0%, 100% {
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.55), inset 0 0 22px rgba(251, 191, 36, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(251, 191, 36, 0.95), inset 0 0 34px rgba(251, 191, 36, 0.55);
+  }
+}
+
+.reel-suspense {
+  animation: suspenseGlow 0.5s ease-in-out infinite;
+}
+
+@keyframes reelStopBounce {
+  0% { transform: scale(1.08) translateY(-8px); }
+  60% { transform: scale(0.96) translateY(3px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+.reel-landed {
+  animation: reelStopBounce 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56px) scale(0.96);
+  }
+}
+
+.animate-float-reward {
+  animation: floatUpFade 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes burstSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-sunburst {
+  animation: burstSpin 18s linear infinite;
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes hammerStrike {
+  0% { transform: rotate(-45deg) scale(1); }
+  45% { transform: rotate(28deg) scale(1.25); }
+  70% { transform: rotate(15deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.animate-hammer-strike {
+  animation: hammerStrike 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(25, 9, 48, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(234, 179, 8, 0.45);
+  border-radius: 9999px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(-18px); }
+  50% { transform: translateX(18px); }
+  100% { transform: translateX(-18px); }
+}
+
+.animate-cloud-slow {
+  animation: cloudDrift 14s ease-in-out infinite;
+}
+
+.animate-cloud-slower {
+  animation: cloudDrift 22s ease-in-out infinite reverse;
+}
+
+@keyframes sunPulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+.animate-sun-pulse {
+  animation: sunPulse 5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes buildingGrowPop {
+  0% { transform: scale(0.86); filter: brightness(1.1); }
+  45% { transform: scale(1.18); filter: brightness(1.55) drop-shadow(0 0 18px rgba(251, 191, 36, 0.9)); }
+  75% { transform: scale(0.96); filter: brightness(1.2); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.animate-building-grow {
+  animation: buildingGrowPop 780ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(0) scale(0.7); opacity: 0.65; }
+  100% { transform: translateY(-28px) scale(1.5); opacity: 0; }
+}
+
+.animate-smoke-1 {
+  animation: smokeRise 2.2s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-smoke-2 {
+  animation: smokeRise 2.2s ease-out 1.1s infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes starBurst {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+  30% { opacity: 1; transform: translate(-50%, -14px) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(0.95); }
+}
+
+.animate-star-burst {
+  animation: starBurst 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-text-shimmer,
+  .foil-sweep::after,
+  .reel-suspense,
+  .animate-sunburst,
+  .animate-cloud-slow,
+  .animate-cloud-slower,
+  .animate-sun-pulse {
+    animation: none !important;
+  }
+}
